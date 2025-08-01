@@ -1,0 +1,73 @@
+nohup: ignoring input
+[2025-07-08 23:27:42,439] [INFO] [real_accelerator.py:110:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2025-07-08 23:27:46,002] [WARNING] [runner.py:196:fetch_hostfile] Unable to find hostfile, will proceed with training with local resources only.
+[2025-07-08 23:27:46,002] [INFO] [runner.py:555:main] cmd = /home/ubuntu/anaconda3/envs/llamauav/bin/python -u -m deepspeed.launcher.launch --world_info=eyJsb2NhbGhvc3QiOiBbNiwgN119 --master_addr=127.0.0.1 --master_port=32332 --enable_each_rank_log=None /media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/train/train_uav/train_uav_notice.py --data_path /media/ubuntu/data/lcx/traveluav/uav_navigation-main/spilt_dataset.json --dataset_path /media/ubuntu/data/lcx/dataset/traveluav_dataset --output_dir /media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/work_dirs/value --deepspeed /media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/scripts/zero2.json --model_name_or_path /media/ubuntu/data/lcx/model/traveluav_model_zoo/vicuna-7b-v1.5/ --version imgsp_uav --is_multimodal True --vision_tower /media/ubuntu/data/lcx/model/traveluav_model_zoo/LAVIS/eva_vit_g.pth --image_processor /media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/processor/clip-patch14-224 --mm_projector_type mlp2x_gelu --tune_mm_mlp_adapter True --tune_waypoint_predictor True --mm_vision_select_layer -2 --mm_use_im_start_end False --mm_use_im_patch_token False --video_fps 1 --bert_type qformer_pretrain_freeze --num_query 32 --pretrain_qformer /media/ubuntu/data/lcx/model/traveluav_model_zoo/LAVIS/instruct_blip_vicuna7b_trimmed.pth --compress_type mean --bf16 True --num_train_epochs 2 --per_device_train_batch_size 1 --per_device_eval_batch_size 1 --gradient_accumulation_steps 8 --evaluation_strategy no --save_strategy steps --save_steps 1000 --save_total_limit 1 --learning_rate 2e-6 --weight_decay 0. --warmup_ratio 0.03 --lr_scheduler_type cosine --logging_steps 1 --tf32 True --model_max_length 2048 --gradient_checkpointing True --dataloader_num_workers 4 --lazy_preprocess True --report_to wandb --lora_enable True --method ours
+[2025-07-08 23:27:47,635] [INFO] [real_accelerator.py:110:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2025-07-08 23:27:50,167] [INFO] [launch.py:145:main] WORLD INFO DICT: {'localhost': [6, 7]}
+[2025-07-08 23:27:50,167] [INFO] [launch.py:151:main] nnodes=1, num_local_procs=2, node_rank=0
+[2025-07-08 23:27:50,167] [INFO] [launch.py:162:main] global_rank_mapping=defaultdict(<class 'list'>, {'localhost': [0, 1]})
+[2025-07-08 23:27:50,167] [INFO] [launch.py:163:main] dist_world_size=2
+[2025-07-08 23:27:50,167] [INFO] [launch.py:165:main] Setting CUDA_VISIBLE_DEVICES=6,7
+[2025-07-08 23:27:53,897] [INFO] [real_accelerator.py:110:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2025-07-08 23:27:53,905] [INFO] [real_accelerator.py:110:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+no smdistributed.modelparallel.torch
+no smdistributed.modelparallel.torch
+[2025-07-08 23:27:55,266] [WARNING] [comm.py:152:init_deepspeed_backend] NCCL backend in DeepSpeed not yet implemented
+[2025-07-08 23:27:55,266] [INFO] [comm.py:594:init_distributed] cdb=None
+[2025-07-08 23:27:55,272] [WARNING] [comm.py:152:init_deepspeed_backend] NCCL backend in DeepSpeed not yet implemented
+[2025-07-08 23:27:55,272] [INFO] [comm.py:594:init_distributed] cdb=None
+[2025-07-08 23:27:55,272] [INFO] [comm.py:625:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+[W socket.cpp:426] [c10d] The server socket has failed to bind to [::]:32332 (errno: 98 - Address already in use).
+[W socket.cpp:426] [c10d] The server socket has failed to bind to ?UNKNOWN? (errno: 98 - Address already in use).
+[E socket.cpp:462] [c10d] The server socket has failed to listen on any local network address.
+2025-07-08 23:27:55,267 - Added key: store_based_barrier_key:1 to store for rank: 1
+Traceback (most recent call last):
+  File "/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/train/train_uav/train_uav_notice.py", line 1276, in <module>
+    train()
+  File "/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/train/train_uav/train_uav_notice.py", line 1056, in train
+    model_args, data_args, training_args = parser.parse_args_into_dataclasses()
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/transformers/hf_argparser.py", line 338, in parse_args_into_dataclasses
+    obj = dtype(**inputs)
+  File "<string>", line 128, in __init__
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/transformers/training_args.py", line 1372, in __post_init__
+    and (self.device.type != "cuda")
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/transformers/training_args.py", line 1795, in device
+    return self._setup_devices
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/transformers/utils/generic.py", line 54, in __get__
+    cached = self.fget(obj)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/transformers/training_args.py", line 1735, in _setup_devices
+    self.distributed_state = PartialState(timeout=timedelta(seconds=self.ddp_timeout))
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/accelerate/state.py", line 170, in __init__
+    dist.init_distributed(dist_backend=self.backend, auto_mpi_discovery=False, **kwargs)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/deepspeed/comm/comm.py", line 627, in init_distributed
+    cdb = TorchBackend(dist_backend, timeout, init_method, rank, world_size)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/deepspeed/comm/torch.py", line 71, in __init__
+_IncompatibleKeys(missing_keys=[], unexpected_keys=['norm.weight', 'norm.bias', 'head.weight', 'head.bias', 'blocks.39.norm1.weight', 'blocks.39.norm1.bias', 'blocks.39.attn.q_bias', 'blocks.39.attn.v_bias', 'blocks.39.attn.qkv.weight', 'blocks.39.attn.proj.weight', 'blocks.39.attn.proj.bias', 'blocks.39.norm2.weight', 'blocks.39.norm2.bias', 'blocks.39.mlp.fc1.weight', 'blocks.39.mlp.fc1.bias', 'blocks.39.mlp.fc2.weight', 'blocks.39.mlp.fc2.bias'])
+Load vision tower:  /media/ubuntu/data/lcx/model/traveluav_model_zoo/LAVIS/eva_vit_g.pth
+_IncompatibleKeys(missing_keys=[], unexpected_keys=['norm.weight', 'norm.bias', 'head.weight', 'head.bias', 'blocks.39.norm1.weight', 'blocks.39.norm1.bias', 'blocks.39.attn.q_bias', 'blocks.39.attn.v_bias', 'blocks.39.attn.qkv.weight', 'blocks.39.attn.proj.weight', 'blocks.39.attn.proj.bias', 'blocks.39.norm2.weight', 'blocks.39.norm2.bias', 'blocks.39.mlp.fc1.weight', 'blocks.39.mlp.fc1.bias', 'blocks.39.mlp.fc2.weight', 'blocks.39.mlp.fc2.bias'])
+Load vision tower:  /media/ubuntu/data/lcx/model/traveluav_model_zoo/LAVIS/eva_vit_g.pth
+Traceback (most recent call last):
+  File "/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/train/train_uav/train_uav_notice.py", line 1276, in <module>
+    train()
+  File "/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/train/train_uav/train_uav_notice.py", line 1176, in train
+    vision_tower.to(dtype=torch.bfloat16 if training_args.bf16 else torch.float16, device=training_args.device)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1145, in to
+    return self._apply(convert)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/torch/nn/modules/module.py", line 797, in _apply
+    module._apply(fn)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/torch/nn/modules/module.py", line 797, in _apply
+    module._apply(fn)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/torch/nn/modules/module.py", line 797, in _apply
+    module._apply(fn)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/torch/nn/modules/module.py", line 820, in _apply
+    param_applied = fn(param)
+  File "/home/ubuntu/anaconda3/envs/llamauav/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1143, in convert
+    return t.to(device, dtype if t.is_floating_point() or t.is_complex() else None, non_blocking)
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1.
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+[2025-07-08 23:29:11,332] [INFO] [launch.py:315:sigkill_handler] Killing subprocess 1113883
+[2025-07-08 23:29:13,756] [INFO] [launch.py:315:sigkill_handler] Killing subprocess 1113884
+[2025-07-08 23:29:13,757] [ERROR] [launch.py:321:sigkill_handler] ['/home/ubuntu/anaconda3/envs/llamauav/bin/python', '-u', '/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/train/train_uav/train_uav_notice.py', '--local_rank=1', '--data_path', '/media/ubuntu/data/lcx/traveluav/uav_navigation-main/spilt_dataset.json', '--dataset_path', '/media/ubuntu/data/lcx/dataset/traveluav_dataset', '--output_dir', '/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/work_dirs/value', '--deepspeed', '/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/scripts/zero2.json', '--model_name_or_path', '/media/ubuntu/data/lcx/model/traveluav_model_zoo/vicuna-7b-v1.5/', '--version', 'imgsp_uav', '--is_multimodal', 'True', '--vision_tower', '/media/ubuntu/data/lcx/model/traveluav_model_zoo/LAVIS/eva_vit_g.pth', '--image_processor', '/media/ubuntu/data/lcx/traveluav/uav_navigation-main/Model/LLaMA-UAV/llamavid/processor/clip-patch14-224', '--mm_projector_type', 'mlp2x_gelu', '--tune_mm_mlp_adapter', 'True', '--tune_waypoint_predictor', 'True', '--mm_vision_select_layer', '-2', '--mm_use_im_start_end', 'False', '--mm_use_im_patch_token', 'False', '--video_fps', '1', '--bert_type', 'qformer_pretrain_freeze', '--num_query', '32', '--pretrain_qformer', '/media/ubuntu/data/lcx/model/traveluav_model_zoo/LAVIS/instruct_blip_vicuna7b_trimmed.pth', '--compress_type', 'mean', '--bf16', 'True', '--num_train_epochs', '2', '--per_device_train_batch_size', '1', '--per_device_eval_batch_size', '1', '--gradient_accumulation_steps', '8', '--evaluation_strategy', 'no', '--save_strategy', 'steps', '--save_steps', '1000', '--save_total_limit', '1', '--learning_rate', '2e-6', '--weight_decay', '0.', '--warmup_ratio', '0.03', '--lr_scheduler_type', 'cosine', '--logging_steps', '1', '--tf32', 'True', '--model_max_length', '2048', '--gradient_checkpointing', 'True', '--dataloader_num_workers', '4', '--lazy_preprocess', 'True', '--report_to', 'wandb', '--lora_enable', 'True', '--method', 'ours'] exits with return code = 1
